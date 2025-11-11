@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHUTES Chat Bot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="app-shell">
+    <header>
+      <h1>Чат с CHUTES</h1>
+      <p>Протестируйте модели <strong>zai-org/GLM-4.6</strong> и <strong>moonshotai/Kimi-K2-Instruct-0905</strong> через собственный системный промт и русскоязычный интерфейс.</p>
+    </header>
+
+    <section class="panel prompt-panel">
+      <div class="panel-header">
+        <h2>Системный промпт</h2>
+        <span class="hint">Отправляется как первое сообщение в каждый запрос.</span>
+      </div>
+      <form id="promptForm" class="prompt-form">
+        <textarea id="promptInput" rows="4" placeholder="Опишите роль, стиль и ограничения…"></textarea>
+        <button type="submit">Сохранить</button>
+      </form>
+      <p class="current-prompt-label">Активный промпт:</p>
+      <p id="currentPrompt" class="current-prompt"></p>
+    </section>
+
+    <section class="panel chat-panel">
+      <div class="panel-header">
+        <h2>Диалог</h2>
+        <span id="statusText" class="hint"></span>
+      </div>
+      <div class="model-selector">
+        <label for="modelSelect">Модель</label>
+        <select id="modelSelect">
+          <option value="zai-org/GLM-4.6">zai-org/GLM-4.6</option>
+          <option value="moonshotai/Kimi-K2-Instruct-0905">moonshotai/Kimi-K2-Instruct-0905</option>
+        </select>
+        <span class="hint">Выбор модели влияет на стиль и глубину ответа.</span>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <form id="chatForm" class="chat-form">
+        <textarea id="userMessage" rows="3" placeholder="Напишите вопрос или задачу…"></textarea>
+        <button type="submit">Отправить</button>
+      </form>
+    </section>
+  </main>
+  <script src="app.js" type="module"></script>
+</body>
+
+</html>
